@@ -23,50 +23,49 @@ To find modules which are already available on NeSI, use `module spider #module_
 
 To load modules and start using, use `module load #module_name`
 
-`module load BCFtools`
-
-`module load VCFtools`
-
-`module load R`
-
-`beagle5= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)`
-
-`minimac3= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)`
+```bash
+module load BCFtools
+module load VCFtools
+module load R
+beagle5= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)
+minimac3= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)
+```
 
 ## 2. Copy the files into the home directory
 Define two directories: workshop directory and home directory. In this workshop, the analysis will be conducted in the home directory
 
-`maindir=/scale_wlg_nobackup/filesets/nobackup/nesi00187/yuwan0/workshop`
-
-`home=/home/ywang17`
+```bash
+maindir=/scale_wlg_nobackup/filesets/nobackup/nesi00187/yuwan0/workshop
+home=/home/ywang17
+```
 
 The main input file (seqvcf) is extracted (from 30MB to 35MB) on chr13 from 1000 human genome data. I selected some of the reliable SNPs to generate a HD genotype dataset(hdvcf). 
 
-`seqvcf=$maindir/nonfilter_seq_5MB.vcf.gz`
-
-`hdvcf=$maindir/hd_5MB.vcf.gz`
+```
+seqvcf=$maindir/nonfilter_seq_5MB.vcf.gz
+hdvcf=$maindir/hd_5MB.vcf.gz
+```
 
 Now what you need to do is to cp both genotype and sequence data to your own home directory. In addition, we have to software that we need to use which are not avaiable on NeSI. Please also copy these two files in your own working directory.
 
-`cp $seqvcf $home`
-
-`cp $hdvcf $home`
-
-`cp $beagle5 $home`
-
-`cp $minimac3 $home`
-
-`beagle5=/home/ywang17/beagle.12Jul19.0df_bg5.jar`
-
-`minimac3=/home/ywang17/Minimac3`
+```bash
+cp $seqvcf $home
+cp $hdvcf $home
+cp $beagle5 $home
+cp $minimac3 $home
+beagle5=/home/ywang17/beagle.12Jul19.0df_bg5.jar
+minimac3=/home/ywang17/Minimac3
+```
 
 The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formated. 
 
-`zless -S $seqvcf`
-
-`zless -S $hdvcf`
+```bash
+zless -S $seqvcf
+zless -S $hdvcf
+```
 
 ## 3. Explore the input file
+
 To have a basic idea of the genotype, BCFtools have a very convenient function: `stats`. By checking the original sequence file's information. the code you need is as below. -s is a common tag to show "samples". Samples to include or "-" to apply all variants. Via adding this, we also generate the statistics for each individual. The output will be named: original.stats
 
 `bcftools stats -s "-" nonfilter_seq_5MB.vcf.gz > original.stats`
@@ -88,6 +87,7 @@ bcftools view -O z -o nosingleton.vcf.gz -i 'AC>1' nonfilter_seq_5MB.vcf.gz
 tabix -f nosingleton.vcf.gz
 bcftools stats -s "-" nosingleton.vcf.gz > step1.stats
 ```
+
 `less step1.stats`
 
 ```bash
@@ -104,9 +104,9 @@ less step2.stats
 We are gonna just use this data for imputation. So there are two populations involved: reference population and study population. I decide to use the first 1000 samples as my reference, and the rest will be set as my study population. Using bcftools to extract the sample ID and awk to generate two population ID files as follow:
 
 ```bash
-bcftools query -l nonfilter_seq_5MB.vcf.gz > [seq.ID](http://seq.id/)
-awk 'NR>0&&NR<=1000' [seq.ID](http://seq.id/) > [ref.ID](http://ref.id/)
-awk 'NR>1000&&NR<=2000' [seq.ID](http://seq.id/) > [study.ID](http://study.id/)
+bcftools query -l nonfilter_seq_5MB.vcf.gz > seq.ID
+awk 'NR>0&&NR<=1000' seq.ID > ref.ID
+awk 'NR>1000&&NR<=2000' seq.ID > study.ID
 ```
 
 Now we create a new directory for our imputation :
@@ -152,9 +152,9 @@ The data I downloaded already finished phasing that you can see in the dataset, 
 
 ## 7. Imputation using Beagle 5
 
-In this tutorial, I will show you the imputation using two softwares: Beagle 5 and minimac3. Both softwares are very stable, reliable, easy-to-use, free and pretty popular. Beagle 5 is computationally demanding, but can give you the accurate results very fast. Minimac is computationally efficient, but a bit slower. In addition, to prove that quality control is an important procedure, both filtered reference and unfiltered sequence reference will be used.
+In this tutorial, I will show you the imputation using two software: Beagle 5 and minimac3. Both software are very stable, reliable, easy-to-use, free, and pretty popular. Beagle 5 is computationally demanding but can give you the accurate results very fast. Minimac is computationally efficient, but a bit slower. In addition, to prove that quality control is an important procedure, both filtered reference and unfiltered sequence reference will be used.
 
-Beagle has been evolved from version 3.0 to current 5.1. The parameters for running the software has been reduced a lot. There are several important parameters which can influence the imputation performance such as effective population size (Ne), window size etc. Check the following paper: Improving Imputation Quality in BEAGLE for Crop and Livestock Data [https://www.g3journal.org/content/10/1/177](https://www.g3journal.org/content/10/1/177)
+Beagle has been evolved from version 3.0 to current 5.1. The parameters for running the software have been reduced a lot. There are several important parameters that can influence imputation performance such as effective population size (Ne), window size, etc. Check the following paper: Improving Imputation Quality in BEAGLE for Crop and Livestock Data [https://www.g3journal.org/content/10/1/177](https://www.g3journal.org/content/10/1/177)
 
 ```bash
 java -jar $beagle5 gt=study_hd.vcf.gz ref=ref_filtered_phased.vcf.gz chrom=13 impute=true gp=true out=HD_to_seq_filtered_beagle5
