@@ -27,15 +27,15 @@ To load modules and start using, use `module load #module_name`
 module load BCFtools
 module load VCFtools
 module load R
-beagle5= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)
-minimac3= #(TO BE TRANSFERED TO TRAINING PROJECT FOLDER)
+beagle5=/nesi/nobackup/nesi02659/AUG28/Practical/practical2/beagle.12Jul19.0df_bg5.jar
+minimac3=/nesi/nobackup/nesi02659/AUG28/Practical/practical2/Minimac3
 ```
 
 ## 2. Copy the files into the home directory
 Define two directories: workshop directory and home directory. In this workshop, the analysis will be conducted in the home directory
 
 ```
-maindir=/scale_wlg_nobackup/filesets/nobackup/nesi00187/yuwan0/workshop
+maindir=/nesi/nobackup/nesi02659/AUG28/Practical/practical2
 home=/home/ywang17
 ```
 
