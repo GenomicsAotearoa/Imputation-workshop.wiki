@@ -142,16 +142,16 @@ tabix -f ref_filtered.vcf.gz
 
 For imputation, no matter which software are you using, phasing is compulsory for the reference population. For some software like minimac3, both study and reference population have to be phased.  If you simply pop the unphased reference population into your imputation software, the software will immediately give you an error message. 
 
-The data I downloaded already finished phasing that you can see in the dataset, all the genotypes are phased (eg: "0|1", not "0/1"). Besides phasing needs a lot of computation resources and a certain amount of time. So I will just show you the code for the phasing process.    
+The data I downloaded already finished phasing that you can see in the dataset, all the genotypes are phased (eg: "0|1", not "0/1"). Besides phasing needs a lot of computation resources and a certain amount of time. Here since the data is already phased, it won't take too long.  
 
 ```
-#java -jar $beagle5 gt=ref_filtered.vcf.gz chrom=13 out=ref_filtered_phased
-#tabix -f ref_filtered_phased.vcf.gz
+java -jar $beagle5 gt=ref_filtered.vcf.gz chrom=13 out=ref_filtered_phased
+tabix -f ref_filtered_phased.vcf.gz
 ```
 
 ```
-#java -jar $beagle5 gt=ref_nonfiltered.vcf.gz chrom=13 out=ref_nonfiltered_phased
-#tabix -f ref_nonfiltered_phased.vcf.gz
+java -jar $beagle5 gt=ref_nonfiltered.vcf.gz chrom=13 out=ref_nonfiltered_phased
+tabix -f ref_nonfiltered_phased.vcf.gz
 ```
 
 ## 7. Imputation using Beagle 5
@@ -162,15 +162,11 @@ Beagle has been evolved from version 3.0 to the current 5.1 version. It becomes 
 
 ```
 java -jar $beagle5 gt=study_hd.vcf.gz ref=ref_filtered_phased.vcf.gz chrom=13 impute=true gp=true out=HD_to_seq_filtered_beagle5
-#Imputation time: 54 seconds
-#Total time: 57 seconds
 tabix -f HD_to_seq_filtered_beagle5.vcf.gz
 ```
 
 ```
 java -jar $beagle5 gt=study_hd.vcf.gz ref=ref_nonfiltered_phased.vcf.gz chrom=13 impute=true gp=true out=HD_to_seq_nonfiltered_beagle5
-#Imputation time: 1 minute 21 seconds
-#Total time: 1 minute 25 seconds
 tabix -f HD_to_seq_nonfiltered_beagle5.vcf.gz
 ```
 
@@ -267,7 +263,7 @@ nonfilteredBG5$Pos <- nonfilteredBG5$V2
 filteredminimac3$Pos <- substr(filteredminimac3$SNP, 4, 11)
 nonfilteredminimac3$Pos <- substr(nonfilteredminimac3$SNP, 4, 11)
 ```
-The next step is to extract the R-square for beagle 5. Usually, it shouldn't be a problem, you get the number in that column directly. However, in this session, we used 
+The next step is to extract the R-square for beagle 5. Usually, it shouldn't be a problem, you get the number in that column directly. However, in this session, we used the unfiltered reference, which contains the multi-allelic positions. In this case, Beagle will give you multiple possible solutions for those multi-allelic positions. In this case, we just take the first solution to make things easier. Here you may see a warning message mentioned `NA` generated. Don't worry about that.  
 
 ```r
 filteredBG5$DR2_filtered_BG5 <- filteredBG5$V8
@@ -275,6 +271,7 @@ nonfilteredBG5$DR2_nonfiltered_BG5 <- as.numeric(substr(nonfilteredBG5$V8, 1, 4)
 filteredminimac3$Rsq_filtered_minimac3 <- filteredminimac3$Rsq
 nonfilteredminimac3$Rsq_nonfiltered_minimac3 <- nonfilteredminimac3$Rsq
 ```
+Now let's merge both the output files from Beagle and Minimac3, then final merge them into a file called `finalmerge`
 
 ```r
 mergedBeagle <- merge(filteredBG5, nonfilteredBG5, by.x="Pos", by.y="Pos", all=FALSE)
@@ -282,12 +279,18 @@ mergedMinimac3 <- merge(filteredminimac3, nonfilteredminimac3, by.x="Pos", by.y=
 finalmerge <- merge(mergedBeagle, mergedMinimac3, by.x="Pos", by.y="Pos", all=FALSE)
 ```
 
+Let's have a look at the summary
+
 ```r
 summary(finalmerge$DR2_filtered_BG5)
 summary(finalmerge$DR2_nonfiltered_BG5)
 summary(finalmerge$Rsq_filtered_minimac3)
 summary(finalmerge$Rsq_nonfiltered_minimac3)
 ```
+
+In both cases of beagle 5 and minimac3, using unfiltered reference gave us poorer performance compared to the filtered ones. Minimac3 gave slightly higher allelic square compare to beagle5. It is not always the case since we are only using 5MB here. And also the performance depends on a lot of parameters. As I mentioned, Beagle is fast but computationally demanding. Minimac 3 is slower but very efficient. There are of course other software for you to choose. Which software to use, what parameters for QC, questions such as those I may not have an answer, you have to figure it out by doing experiments. 
+
+As I also mentioned allelic/dosage-r square is a good parameter for evaluating the performance. Here you can see the relationship between MAF and allelic/dosage-r square. 
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/Screen%20Shot%202020-09-16%20at%2015.13.24.png?raw=true)
 
@@ -306,6 +309,8 @@ dev.off()
 ```
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/image002.png?raw=true)
+
+And also, we can also have a look at the correlation between the allelic/dosage-r square from beagle 5 and minimac3. 
 
 ```
 pdf()
