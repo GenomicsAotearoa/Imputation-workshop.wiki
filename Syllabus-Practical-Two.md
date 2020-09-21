@@ -36,8 +36,10 @@ Define two directories: workshop directory and home directory. In this workshop,
 
 ```
 maindir=/nesi/nobackup/nesi02659/AUG28/Practical/practical2
-cd 
-mkdir imputation_workshop
+cd /home/ywang17
+```
+```
+mkdir -p imputation_workshop
 home=/home/ywang17/imputation_workshop
 cd $home
 ```
