@@ -58,8 +58,8 @@ cp $seqvcf $home
 cp $hdvcf $home
 cp $beagle5 $home
 cp $minimac3 $home
-beagle5=/home/ywang17/beagle.12Jul19.0df_bg5.jar
-minimac3=/home/ywang17/Minimac3
+beagle5=$home/beagle.12Jul19.0df_bg5.jar
+minimac3=$home/Minimac3
 ```
 
 The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formated. 
