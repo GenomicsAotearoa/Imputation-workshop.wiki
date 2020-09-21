@@ -36,7 +36,10 @@ Define two directories: workshop directory and home directory. In this workshop,
 
 ```
 maindir=/nesi/nobackup/nesi02659/AUG28/Practical/practical2
-home=/home/ywang17
+cd 
+mkdir imputation_workshop
+home=/home/ywang17/imputation_workshop
+cd $home
 ```
 
 The main input file (seqvcf) is extracted (from 30MB to 35MB) on chr13 from 1000 human genome data. I selected some of the reliable SNPs to generate a HD genotype dataset(hdvcf). 
