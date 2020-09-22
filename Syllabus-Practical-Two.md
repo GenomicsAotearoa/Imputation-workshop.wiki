@@ -35,7 +35,7 @@ minimac3=/nesi/nobackup/nesi02659/AUG28/Practical/practical2/Minimac3
 Define two directories: workshop directory and home directory. In this workshop, the analysis will be conducted in the home directory
 
 ```
-maindir=/nesi/nobackup/nesi02659/AUG28/Practical/practical2
+maindir=/nesi/nobackup/nesi02659/SEP28/practical2
 cd /home/ywang17
 ```
 ```
