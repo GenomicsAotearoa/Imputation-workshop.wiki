@@ -27,8 +27,8 @@ To load modules and start using, use `module load #module_name`
 module load BCFtools
 module load VCFtools
 module load R
-beagle5=/nesi/nobackup/nesi02659/AUG28/Practical/practical2/beagle.12Jul19.0df_bg5.jar
-minimac3=/nesi/nobackup/nesi02659/AUG28/Practical/practical2/Minimac3
+beagle5=/nesi/nobackup/nesi02659/SEP28/practical2/beagle.12Jul19.0df_bg5.jar
+minimac3=/nesi/nobackup/nesi02659/SEP28/practical2/Minimac3
 ```
 
 ## 2. Copy the files into the home directory
