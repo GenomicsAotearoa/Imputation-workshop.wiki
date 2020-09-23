@@ -40,7 +40,7 @@ cd $Home
 ```
 ```
 mkdir -p imputation_workshop
-cd imputation_workshop
+cd ~/imputation_workshop
 ```
 
 The main input file (seqvcf) is extracted (from 30MB to 35MB) on chr13 from 1000 human genome data. I selected some of the reliable SNPs to generate a HD genotype dataset(hdvcf). 
@@ -53,8 +53,8 @@ hdvcf=$maindir/hd_5MB.vcf.gz
 Now what you need to do is to cp both genotype and sequence data to your own home directory. In addition, we have to software that we need to use which are not available on NeSI. Please also copy these two files in your own working directory.
 
 ```
-cp $seqvcf .
-cp $hdvcf .
+cp $seqvcf ~/imputation_workshop
+cp $hdvcf ~/imputation_workshop
 ```
 
 The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formated. 
@@ -123,18 +123,18 @@ cd imputation
 bcftools is very handy of extracting the sample from the whole dataset via using -S. We will generate two files for our study samples: one from HD genotype as my study population. And another one from filtered sequence data for future validation. After extraction, we use function tabix to index both files.
 
 ```
-bcftools view -O z -o study_hd.vcf.gz -S $home/study.ID $home/hd_5MB.vcf.gz
+bcftools view -O z -o study_hd.vcf.gz -S ~/imputation_workshop/study.ID ~/imputation_workshop/hd_5MB.vcf.gz
 tabix -f study_hd.vcf.gz
-bcftools view -O z -o study_filtered.vcf.gz -S $home/study.ID $home/nosingleton_2alleles.vcf.gz #for validation
+bcftools view -O z -o study_filtered.vcf.gz -S ~/imputation_workshop/study.ID ~/imputation_workshop/nosingleton_2alleles.vcf.gz #for validation
 tabix -f study_filtered.vcf.gz
 ```
 
 Similarly, we will extract the samples for our reference samples. The same functions will be used here. We will generate two files for the reference samples, one is from the original unfiltered sequence, and another one from the filtered sequence. Again, we will use tabix to index these two files. 
 
 ```
-bcftools view -O z -o ref_nonfiltered.vcf.gz -S $home/ref.ID $home/nonfilter_seq_5MB.vcf.gz
+bcftools view -O z -o ref_nonfiltered.vcf.gz -S ~/imputation_workshop/ref.ID ~/imputation_workshop/nonfilter_seq_5MB.vcf.gz
 tabix -f ref_nonfiltered.vcf.gz
-bcftools view -O z -o ref_filtered.vcf.gz -S $home/ref.ID $home/nosingleton_2alleles.vcf.gz
+bcftools view -O z -o ref_filtered.vcf.gz -S ~/imputation_workshop/ref.ID ~/imputation_workshop/nosingleton_2alleles.vcf.gz
 tabix -f ref_filtered.vcf.gz
 ```
 
@@ -158,7 +158,7 @@ tabix -f ref_nonfiltered_phased.vcf.gz
 
 In this tutorial, I will show you the imputation using two software: Beagle 5 and minimac3. Both software are very stable, reliable, easy-to-use, free, and pretty popular. Beagle 5 is computationally demanding but can give you accurate results very fast. Minimac is computationally efficient, but a bit slower. In addition, to prove that quality control is an important procedure, both filtered reference and unfiltered sequence reference will be used.
 
-Beagle has been evolved from version 3.0 to the current 5.1 version. It becomes much faster and simpler. And be able to handle large datasets. In th e meantime, the parameters for running the software have been reduced a lot. There are several important parameters that can influence imputation performance such as effective population size (Ne), window size, etc. Check the following paper: Improving Imputation Quality in BEAGLE for Crop and Livestock Data [https://www.g3journal.org/content/10/1/177](https://www.g3journal.org/content/10/1/177)
+Beagle has been evolved from version 3.0 to the current 5.1 version. It becomes much faster and simpler. And be able to handle large datasets. In the meantime, the parameters for running the software have been reduced a lot. There are several important parameters that can influence imputation performance such as effective population size (Ne), window size, etc. Check the following paper: Improving Imputation Quality in BEAGLE for Crop and Livestock Data [https://www.g3journal.org/content/10/1/177](https://www.g3journal.org/content/10/1/177)
 
 ```
 beagle gt=study_hd.vcf.gz ref=ref_filtered_phased.vcf.gz chrom=13 impute=true gp=true out=HD_to_seq_filtered_beagle5
@@ -182,8 +182,8 @@ The imputation process for using minimac3 is rather similar. It is more efficien
 ```
 
 ```
-cp $maindir/HD_to_seq_filtered_minimac3.* $Home/imputation-workshop/imputation
-cp $maindir/HD_to_seq_nonfiltered_minimac3.* $Home/imputation-workshop/imputation
+cp $maindir/HD_to_seq_filtered_minimac3.* ~/imputation_workshop/imputation
+cp $maindir/HD_to_seq_nonfiltered_minimac3.* ~/imputation_workshop/imputation
 ```
 
 ## 9. Calculate the genotype concordance using vcf-compare (from VCFtools)
