@@ -28,7 +28,7 @@ module load BCFtools/1.9-GCC-7.4.0
 module load VCFtools/0.1.15-GCC-9.2.0-Perl-5.30.1
 module load R/4.0.1-gimkl-2020a
 module load Beagle/5.1-18May20.d20 
-#minimac3=/nesi/nobackup/nesi02659/SEP28/practical2/Minimac3
+minimac3=/nesi/nobackup/nesi02659/SEP28/practical2/Minimac3
 ```
 
 ## 2. Copy the files into the home directory
@@ -40,7 +40,7 @@ cd $Home
 ```
 ```
 mkdir -p imputation_workshop
-cd $Home/imputation-workshop
+cd imputation_workshop
 ```
 
 The main input file (seqvcf) is extracted (from 30MB to 35MB) on chr13 from 1000 human genome data. I selected some of the reliable SNPs to generate a HD genotype dataset(hdvcf). 
@@ -53,10 +53,8 @@ hdvcf=$maindir/hd_5MB.vcf.gz
 Now what you need to do is to cp both genotype and sequence data to your own home directory. In addition, we have to software that we need to use which are not available on NeSI. Please also copy these two files in your own working directory.
 
 ```
-cp $seqvcf $Home/imputation-workshop
-cp $hdvcf $Home/imputation-workshop
-cp $beagle5 $Home/imputation-workshop
-cp $minimac3 $Home/imputation-workshop
+cp $seqvcf .
+cp $hdvcf .
 ```
 
 The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formated. 
