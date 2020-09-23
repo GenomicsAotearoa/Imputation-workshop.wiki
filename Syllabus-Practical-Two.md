@@ -249,6 +249,7 @@ So we got four output here. and we are gonna pop them in R to have a look:
 The first step is to read in all our output files in R
 
 ```
+setwd("~/imputation_workshop/imputation")
 filteredBG5 <- read.table("HD_to_seq_filtered_beagle5.r2")
 nonfilteredBG5 <- read.table("HD_to_seq_nonfiltered_beagle5.r2")
 filteredminimac3 <- read.table("HD_to_seq_filtered_minimac3.info", header=T)
@@ -265,7 +266,7 @@ nonfilteredminimac3$Pos <- substr(nonfilteredminimac3$SNP, 4, 11)
 ```
 The next step is to extract the R-square for beagle 5. Usually, it shouldn't be a problem, you get the number in that column directly. However, in this session, we used the unfiltered reference, which contains the multi-allelic positions. In this case, Beagle will give you multiple possible solutions for those multi-allelic positions. In this case, we just take the first solution to make things easier. Here you may see a warning message mentioned `NA` generated. Don't worry about that.  
 
-```r
+```
 filteredBG5$DR2_filtered_BG5 <- filteredBG5$V8
 nonfilteredBG5$DR2_nonfiltered_BG5 <- as.numeric(substr(nonfilteredBG5$V8, 1, 4))
 filteredminimac3$Rsq_filtered_minimac3 <- filteredminimac3$Rsq
