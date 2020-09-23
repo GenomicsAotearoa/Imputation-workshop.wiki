@@ -296,17 +296,13 @@ As I also mentioned allelic/dosage-r square is a good parameter for evaluating t
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/Screen%20Shot%202020-09-16%20at%2015.13.24.png?raw=true)
 
 ```
-pdf()
 plot(finalmerge$MAF.x,finalmerge$DR2_filtered_BG5, pch=4)
-dev.off()
 ```
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/image003.png?raw=true)
 
 ```
-pdf()
 plot(finalmerge$MAF.x,finalmerge$Rsq_filtered_minimac3, pch=4)
-dev.off()
 ```
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/image002.png?raw=true)
@@ -314,9 +310,7 @@ dev.off()
 And also, we can also have a look at the correlation between the allelic/dosage-r square from beagle 5 and minimac3. 
 
 ```
-pdf()
 plot(finalmerge$DR2_filtered_BG5,finalmerge$Rsq_filtered_minimac3, pch=4)
-dev.off()
 ```
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/image001.png?raw=true)
