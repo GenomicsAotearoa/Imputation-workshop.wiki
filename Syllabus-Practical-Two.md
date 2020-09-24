@@ -28,7 +28,7 @@ module load BCFtools/1.9-GCC-7.4.0
 module load VCFtools/0.1.15-GCC-9.2.0-Perl-5.30.1
 module load R/4.0.1-gimkl-2020a
 module load Beagle/5.1-18May20.d20 
-minimac3=/nesi/nobackup/nesi02659/SEP28/practical2/Minimac3
+module load Minimac3/2.0.1
 ```
 
 ## 2. Copy the files into the home directory
@@ -175,9 +175,9 @@ tabix -f HD_to_seq_nonfiltered_beagle5.vcf.gz
 The imputation process for using minimac3 is rather similar. It is more efficient than Beagle 5 but slightly slower. It takes ~10 mins to impute to filtered sequence reference and ~15 mins to impute to unfiltered sequence reference. I have already done the process, so you can just copy the outputs from the project folder to the current imputation folder. 
 
 ```
-#$minimac3 --refHaps ref_filtered_phased.vcf.gz --haps study_hd.vcf.gz --prefix HD_to_seq_filtered_minimac3
+#Minimac3 --refHaps ref_filtered_phased.vcf.gz --haps study_hd.vcf.gz --prefix HD_to_seq_filtered_minimac3
 #tabix -f HD_to_seq_filtered_minimac3.dose.vcf.gz
-#$minimac3 --refHaps ref_nonfiltered_phased.vcf.gz --haps study_hd.vcf.gz --prefix HD_to_seq_nonfiltered_minimac3
+#Minimac3 --refHaps ref_nonfiltered_phased.vcf.gz --haps study_hd.vcf.gz --prefix HD_to_seq_nonfiltered_minimac3
 #tabix -f HD_to_seq_nonfiltered_minimac3.dose.vcf.gz
 ```
 
