@@ -7,6 +7,7 @@
 # Important notes
 1. All the parameter settings are suggestive. A different population may get absolutely different results using the same setting.
 2. You can't avoid experiments to find optimal settings for your own population before you started your whole genome sequence imputation.  
+3. Beagle 5.1 and Minimac3 are shown as example in this tutorial. You can test on other software based on your need. 
 
 # Tools we need
 BCFtools: basic bioinformatics software, in this tutorial, we use it for creating subsets and quality control. the current version is 1.9-GCC-7.4.0. ([http://samtools.github.io/bcftools/bcftools.html](http://samtools.github.io/bcftools/bcftools.html))
