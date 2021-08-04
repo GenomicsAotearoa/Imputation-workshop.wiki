@@ -4,6 +4,10 @@
 2. Understand the importance of quality control 
 3. Know how to evaluate the imputation performance
 
+# Important notes
+1. All the parameter settings are suggestive. A different population may get absolutely different results using the same setting.
+2. You can't avoid experiments to find optimal settings for your own population before you started your whole genome sequence imputation.  
+
 # Tools we need
 BCFtools: basic bioinformatics software, in this tutorial, we use it for creating subsets and quality control. the current version is 1.9-GCC-7.4.0. ([http://samtools.github.io/bcftools/bcftools.html](http://samtools.github.io/bcftools/bcftools.html))
 
