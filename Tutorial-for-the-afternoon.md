@@ -19,8 +19,12 @@ Minimac3: software for imputation ([https://genome.sph.umich.edu/wiki/Minimac3](
 In this tutorial, we used 5MB segment (30-35MB) of chr13 from the 1000 Genome phase 3, which is publicly available and can be downloaded from https://mathgen.stats.ox.ac.uk/impute/impute_v2.html
 
 # Procedures
-## 1. Load the module that required on NeSI
-To find modules which are already available on NeSI, use `module spider #module_name`
+## 0. Log on Jupyter Notebook
+https://jupyter.nesi.org.nz/hub/login
+
+
+## 1. Load the modules that are required on NeSI
+To find modules that are already available on NeSI, use `module spider #module_name`
 
 To load modules and start using, use `module load #module_name`
 
@@ -32,11 +36,13 @@ module load Beagle/5.1-18May20.d20
 module load Minimac3/2.0.1
 ```
 
+There is another very important command `module spider #module_name` to check if the software you are looking for already exists in the server. 
+
 ## 2. Copy the files into the home directory
 Define two directories: workshop directory and home directory. In this workshop, the analysis will be conducted in the home directory
 
 ```
-maindir=/nesi/nobackup/nesi02659/SEP28/practical2
+maindir=/nesi/project/nesi02659/imputation2021
 cd $Home
 ```
 ```
