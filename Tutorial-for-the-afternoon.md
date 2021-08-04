@@ -20,7 +20,8 @@ In this tutorial, we used 5MB segment (30-35MB) of chr13 from the 1000 Genome ph
 
 # Procedures
 ## 0. Log on Jupyter Notebook
-https://jupyter.nesi.org.nz/hub/login
+
+In this workshop we are going to use Jupyter notebook for our analysis, which is simple and applicable for both command-line and R session. All you need to do is to longin on this website: https://jupyter.nesi.org.nz/hub/login
 
 
 ## 1. Load the modules that are required on NeSI
@@ -35,8 +36,6 @@ module load R/4.0.1-gimkl-2020a
 module load Beagle/5.1-18May20.d20 
 module load Minimac3/2.0.1
 ```
-
-There is another very important command `module spider #module_name` to check if the software you are looking for already exists in the server. 
 
 ## 2. Copy the files into the home directory
 Define two directories: workshop directory and home directory. In this workshop, the analysis will be conducted in the home directory
@@ -64,7 +63,7 @@ cp $seqvcf ~/imputation_workshop
 cp $hdvcf ~/imputation_workshop
 ```
 
-The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formated. 
+The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formatted. 
 
 ```
 zless -S $seqvcf
@@ -73,7 +72,20 @@ zless -S $hdvcf
 
 ## 3. Explore the input file
 
-To have a basic idea of the genotype, BCFtools have a very convenient function: `stats`. By checking the original sequence file's information. the code you need is as below. -s is a common tag to show "samples". Samples to include or "-" to apply all variants. Via adding this, we also generate the statistics for each individual. The output will be named: original.stats
+When you got the dataset, the most important informaiton you may want to know is :
+1. How many samples are there in my dataset
+2. How many variants are there and where are they in my dataset
+
+To have a basic idea of the genotype, BCFtools have a very convenient function to extract this information (https://samtools.github.io/bcftools/howtos/query.html)
+
+`bcftools query -l nonfilter_seq_5MB.vcf.gz | head `
+`bcftools query -l nonfilter_seq_5MB.vcf.gz | wc`
+
+`bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | head `
+`bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | wc `
+
+
+If you want to have a deeper understanding of the dataset, like the number of SNPs, the number of indels, sequence depth etc, BCFtools have a very convenient function: `stats`. By checking the original sequence file's information. the code you need is as below. -s is a common tag to show "samples". Samples to include or "-" to apply all variants. Via adding this, we also generate the statistics for each individual. The output will be named: original.stats
 
 `bcftools stats -s "-" nonfilter_seq_5MB.vcf.gz > original.stats`
 
