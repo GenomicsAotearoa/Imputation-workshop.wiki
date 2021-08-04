@@ -78,12 +78,13 @@ When you got the dataset, the most important informaiton you may want to know is
 
 To have a basic idea of the genotype, BCFtools have a very convenient function to extract this information (https://samtools.github.io/bcftools/howtos/query.html)
 
-`bcftools query -l nonfilter_seq_5MB.vcf.gz | head `
-`bcftools query -l nonfilter_seq_5MB.vcf.gz | wc`
+``` 
+bcftools query -l nonfilter_seq_5MB.vcf.gz | head 
+bcftools query -l nonfilter_seq_5MB.vcf.gz | wc
 
-`bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | head `
-`bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | wc `
-
+bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | head 
+bcftools query -f '%CHROM\t%POS\n' nonfilter_seq_5MB.vcf.gz | wc 
+``` 
 
 If you want to have a deeper understanding of the dataset, like the number of SNPs, the number of indels, sequence depth etc, BCFtools have a very convenient function: `stats`. By checking the original sequence file's information. the code you need is as below. -s is a common tag to show "samples". Samples to include or "-" to apply all variants. Via adding this, we also generate the statistics for each individual. The output will be named: original.stats
 
