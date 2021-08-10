@@ -16,7 +16,7 @@ VCFtools: basic bioinformatics software, in this tutorial, we use it for compari
 
 R: basic statistics software
 
-Beagle: software for phasing and imputation. The current version is beagle 5.2 (version: 28Jun21.220). In this workshop, we are going to use version 5.1-18May20. ([https://faculty.washington.edu/browning/beagle/beagle.html](https://faculty.washington.edu/browning/beagle/beagle.html))
+Beagle: software for phasing and imputation. The current version is beagle 5.2 (version: 28Jun21.220). In this workshop, we are going to use version 5.1-18May20. ([https://faculty.washington.edu/browning/beagle/beagle.html](https://faculty.washington.edu/browning/beagle/beagle.html)) The performance of different versions of beagle can be found here: https://www.g3journal.org/content/10/1/177
 
 Minimac3: software for imputation ([https://genome.sph.umich.edu/wiki/Minimac3](https://genome.sph.umich.edu/wiki/Minimac3))
 
@@ -349,7 +349,7 @@ plot(finalmerge$Pos,finalmerge$Rsq_filtered_minimac3)
 plot(finalmerge$Pos,finalmerge$Rsq_nonfiltered_minimac3)
 ```
 
-Since we got too many positions on this region, it will be easier to use a bin plot other than just scatter plots. 
+Since we got too many positions on this region, it will be easier to use a bin plot other than just scatter plots. You don't need to run this part for yourself.
 
 ```
 library(ggplot2)
