@@ -339,3 +339,22 @@ plot(finalmerge$DR2_filtered_BG5,finalmerge$Rsq_filtered_minimac3, pch=4)
 ```
 
 ![](https://github.com/GenomicsAotearoa/Imputation-workshop/blob/master/Tutorial/img/image001.png?raw=true)
+
+Now let's have a look at the poorly imputed regions, the simple way will be just use the position as X-axis and accuracy as Y-axis. The command will be just 
+ 
+```
+plot(finalmerge$Pos,finalmerge$DR2_filtered_BG5)
+plot(finalmerge$Pos,finalmerge$DR2_nonfiltered_BG5)
+plot(finalmerge$Pos,finalmerge$Rsq_filtered_minimac3)
+plot(finalmerge$Pos,finalmerge$Rsq_nonfiltered_minimac3)
+```
+
+Since we got too many positions on this region, it will be easier to use a bin plot other than just scatter plots. 
+
+```
+library(ggplot2)
+ggplot(finalmerge,aes(x=Pos,y=DR2_filtered_BG5)) + stat_binhex()
+ggplot(finalmerge,aes(x=Pos,y=DR2_nonfiltered_BG5)) + stat_binhex()
+ggplot(finalmerge,aes(x=Pos,y=Rsq_filtered_minimac3)) + stat_binhex()
+ggplot(finalmerge,aes(x=Pos,y=Rsq_nonfiltered_minimac3)) + stat_binhex() 
+```
