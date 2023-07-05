@@ -48,7 +48,7 @@ Define two directories: workshop directory and home directory. In this workshop,
 
 ```
 maindir=/nesi/project/nesi02659/imputation2021
-cd $Home
+cd #a good trick when lost to take you to your /home/$USER directory
 ```
 ```
 mkdir -p imputation_workshop
@@ -62,14 +62,14 @@ seqvcf=$maindir/nonfilter_seq_5MB.vcf.gz
 hdvcf=$maindir/hd_5MB.vcf.gz
 ```
 
-Now what you need to do is to cp both genotype and sequence data to your own home directory. In addition, we have to software that we need to use which are not available on NeSI. Please also copy these two files in your own working directory.
+Now what you need to do is to `cp` both genotype and sequence data to your own home directory. In addition, we have to software that we need to use which are not available on NeSI. Please also copy these two files in your own working directory.
 
 ```
 cp $seqvcf ~/imputation_workshop
 cp $hdvcf ~/imputation_workshop
 ```
 
-The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: zless -S. -S is to make the file well formatted. 
+The genotype and sequence files use "vcf.gz" format. We can not open it directly. To check how the genotype looks like, you need to use: `zless -S`. -S is to make the file well formatted, it stops the lines from wrapping around.
 
 ```
 zless -S $seqvcf
@@ -78,7 +78,7 @@ zless -S $hdvcf
 
 ## 3. Explore the input file
 
-When you got the dataset, the most important informaiton you may want to know is :
+When you get a dataset, the most important information you may want to know is:
 1. How many samples are there in my dataset
 2. How many variants are there and where are they in my dataset
 
