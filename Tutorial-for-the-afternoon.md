@@ -24,15 +24,16 @@ Minimac3: software for imputation ([https://genome.sph.umich.edu/wiki/Minimac3](
 In this tutorial, we used 5MB segment (30-35MB) of chr13 from the 1000 Genome phase 3, which is publicly available and can be downloaded from https://mathgen.stats.ox.ac.uk/impute/impute_v2.html
 
 # Procedures
-## 0. Log on Jupyter Notebook
+## 0. Log on to NeSI's JupyterHub
 
-In this workshop we are going to use Jupyter notebook for our analysis, which is simple and applicable for both command-line and R session. All you need to do is to longin on this website: https://jupyter.nesi.org.nz/hub/login
+In this workshop we are going to use Jupyter notebook for our analysis, which is simple and applicable for both command-line and R session. All you need to do is to login on this website: https://jupyter.nesi.org.nz/hub/login
 
+More details and troubleshooting for for the login process can be found [HERE](https://dinindusenanayake.github.io/ganesi_authesetup-login/1_jupyterlogin/) 
 
 ## 1. Load the modules that are required on NeSI
-To find modules that are already available on NeSI, use `module spider #module_name`
-
-To load modules and start using, use `module load #module_name`
+Open a terminal and at the prompt:
+* To find modules that are already available on NeSI, use `module spider <module_name>`
+* To load modules and start using use `module load <module_name>`
 
 ``` bash
 module load BCFtools/1.16-GCC-11.3.0
